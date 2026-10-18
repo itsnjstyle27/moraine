@@ -1,0 +1,1329 @@
+{
+  "$defs": {
+    "ArrivalPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "town",
+            "village",
+            "dam",
+            "bridge",
+            "hydropower",
+            "road"
+          ],
+          "type": "string"
+        },
+        "distance_km": {
+          "type": "number"
+        },
+        "arrival_min": {
+          "type": "number"
+        },
+        "peak_discharge_m3s": {
+          "type": "number"
+        },
+        "flow_depth_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lon": {
+          "type": "number"
+        },
+        "lat": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "distance_km",
+        "arrival_min",
+        "peak_discharge_m3s",
+        "flow_depth_m",
+        "lon",
+        "lat"
+      ],
+      "title": "ArrivalPoint",
+      "type": "object"
+    },
+    "Attribution": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "citation": {
+          "type": "string"
+        },
+        "licence": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "role",
+        "citation",
+        "licence",
+        "url"
+      ],
+      "title": "Attribution",
+      "type": "object"
+    },
+    "BBox": {
+      "additionalProperties": false,
+      "properties": {
+        "west": {
+          "type": "number"
+        },
+        "south": {
+          "type": "number"
+        },
+        "east": {
+          "type": "number"
+        },
+        "north": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "west",
+        "south",
+        "east",
+        "north"
+      ],
+      "title": "BBox",
+      "type": "object"
+    },
+    "ChangeEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "lake_id": {
+          "type": "string"
+        },
+        "lake_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "enum": [
+            "new_lake",
+            "rapid_growth",
+            "drainage",
+            "accelerating"
+          ],
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        },
+        "magnitude": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "very_high",
+            "high",
+            "moderate",
+            "low",
+            "insufficient_data"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "lake_id",
+        "lake_name",
+        "kind",
+        "year",
+        "magnitude",
+        "unit",
+        "description",
+        "tier"
+      ],
+      "title": "ChangeEvent",
+      "type": "object"
+    },
+    "ChangesFeed": {
+      "additionalProperties": false,
+      "properties": {
+        "generated_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "latest_year": {
+          "type": "integer"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/$defs/ChangeEvent"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "generated_at",
+        "latest_year",
+        "events"
+      ],
+      "title": "ChangesFeed",
+      "type": "object"
+    },
+    "FloodScenario": {
+      "additionalProperties": false,
+      "properties": {
+        "volume_mcm": {
+          "description": "Low, central and high lake volume estimates",
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array",
+          "items": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "additionalItems": false
+        },
+        "released_mcm": {
+          "type": "number"
+        },
+        "peak_discharge_m3s": {
+          "description": "Low, central and high peak discharge at the breach",
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array",
+          "items": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "additionalItems": false
+        },
+        "path_length_km": {
+          "type": "number"
+        },
+        "reach_km": {
+          "description": "Distance at which the simulated peak falls below damaging levels",
+          "type": "number"
+        },
+        "arrivals": {
+          "items": {
+            "$ref": "#/$defs/ArrivalPoint"
+          },
+          "type": "array"
+        },
+        "buildings_exposed": {
+          "type": "integer"
+        },
+        "roads_km_exposed": {
+          "type": "number"
+        },
+        "bridges_exposed": {
+          "type": "integer"
+        },
+        "hydropower_exposed": {
+          "type": "integer"
+        },
+        "geometry_url": {
+          "description": "GeoJSON with the flow path and inundation polygons",
+          "type": "string"
+        }
+      },
+      "required": [
+        "volume_mcm",
+        "released_mcm",
+        "peak_discharge_m3s",
+        "path_length_km",
+        "reach_km",
+        "arrivals",
+        "buildings_exposed",
+        "roads_km_exposed",
+        "bridges_exposed",
+        "hydropower_exposed",
+        "geometry_url"
+      ],
+      "title": "FloodScenario",
+      "type": "object"
+    },
+    "Frame": {
+      "additionalProperties": false,
+      "properties": {
+        "year": {
+          "type": "integer"
+        },
+        "sensor": {
+          "enum": [
+            "landsat",
+            "sentinel2"
+          ],
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "area_km2": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quality": {
+          "enum": [
+            "good",
+            "partial",
+            "missing"
+          ],
+          "type": "string"
+        },
+        "outline_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "SVG path of the lake outline that year, in the frame's 0-1000 viewBox"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Display label when the year alone is ambiguous (e.g. after an event)"
+        }
+      },
+      "required": [
+        "year",
+        "sensor",
+        "url",
+        "area_km2",
+        "quality",
+        "outline_path"
+      ],
+      "title": "Frame",
+      "type": "object"
+    },
+    "HazardFactor": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "score": {
+          "description": "Factor score, 0 = benign, 1 = most hazardous",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "weight": {
+          "type": "number"
+        },
+        "contribution": {
+          "description": "weight x score, the factor's share of the hazard score",
+          "type": "number"
+        },
+        "percentile": {
+          "description": "Percentile among the region's lakes",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        },
+        "explanation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "value",
+        "unit",
+        "score",
+        "weight",
+        "contribution",
+        "percentile",
+        "explanation"
+      ],
+      "title": "HazardFactor",
+      "type": "object"
+    },
+    "HeadlineStats": {
+      "additionalProperties": false,
+      "properties": {
+        "lakes": {
+          "type": "integer"
+        },
+        "lakes_growing": {
+          "description": "Lakes with a significant positive area trend",
+          "type": "integer"
+        },
+        "lakes_shrinking": {
+          "description": "Lakes with a significant negative area trend",
+          "type": "integer"
+        },
+        "total_area_km2": {
+          "description": "Total area of all lakes in their latest well-observed year",
+          "type": "number"
+        },
+        "epoch_change_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Change in total area between the early and recent epochs, over lakes observed in both"
+        },
+        "early_epoch": {
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array",
+          "items": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "additionalItems": false
+        },
+        "recent_epoch": {
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array",
+          "items": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "additionalItems": false
+        },
+        "new_lakes": {
+          "description": "Lakes absent in the early epoch and present in the recent one",
+          "type": "integer"
+        },
+        "acquisitions": {
+          "type": "integer"
+        },
+        "years_observed": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "lakes",
+        "lakes_growing",
+        "lakes_shrinking",
+        "total_area_km2",
+        "epoch_change_pct",
+        "early_epoch",
+        "recent_epoch",
+        "new_lakes",
+        "acquisitions",
+        "years_observed"
+      ],
+      "title": "HeadlineStats",
+      "type": "object"
+    },
+    "LakeDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "$ref": "#/$defs/LakeSummary"
+        },
+        "series": {
+          "items": {
+            "$ref": "#/$defs/SeriesPoint"
+          },
+          "type": "array"
+        },
+        "trend": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Trend"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hazard": {
+          "items": {
+            "$ref": "#/$defs/HazardFactor"
+          },
+          "type": "array"
+        },
+        "flood": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FloodScenario"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "frames": {
+          "items": {
+            "$ref": "#/$defs/Frame"
+          },
+          "type": "array"
+        },
+        "frame_aspect": {
+          "description": "Width / height of the time-lapse frames",
+          "type": "number"
+        },
+        "outlines_url": {
+          "description": "GeoJSON FeatureCollection of yearly outlines",
+          "type": "string"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "summary",
+        "series",
+        "trend",
+        "hazard",
+        "flood",
+        "frames",
+        "frame_aspect",
+        "outlines_url",
+        "notes"
+      ],
+      "title": "LakeDetail",
+      "type": "object"
+    },
+    "LakeSummary": {
+      "additionalProperties": false,
+      "description": "Properties of a lake in ``lakes.geojson`` and the head of its detail file.",
+      "properties": {
+        "id": {
+          "description": "GLIMS-style ID from the centroid, e.g. G088194E27912N",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "lon": {
+          "type": "number"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "elevation_m": {
+          "type": "number"
+        },
+        "area_km2": {
+          "description": "Area in the most recent well-observed year",
+          "type": "number"
+        },
+        "area_year": {
+          "type": "integer"
+        },
+        "first_area_km2": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "first_year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "change_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Relative change from the first to the latest well-observed year"
+        },
+        "trend_km2_per_decade": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "trend_significant": {
+          "type": "boolean"
+        },
+        "risk_rank": {
+          "type": "integer"
+        },
+        "risk_score": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "hazard_score": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "exposure_score": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "tier": {
+          "enum": [
+            "very_high",
+            "high",
+            "moderate",
+            "low",
+            "insufficient_data"
+          ],
+          "type": "string"
+        },
+        "glacier_contact": {
+          "type": "boolean"
+        },
+        "volume_mcm": {
+          "description": "Estimated volume in million cubic metres (central estimate)",
+          "type": "number"
+        },
+        "buildings_exposed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "nearest_settlement": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "first_arrival_min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Simulated flood arrival at the first exposed settlement"
+        }
+      },
+      "required": [
+        "id",
+        "lon",
+        "lat",
+        "elevation_m",
+        "area_km2",
+        "area_year",
+        "first_area_km2",
+        "first_year",
+        "change_pct",
+        "trend_km2_per_decade",
+        "trend_significant",
+        "risk_rank",
+        "risk_score",
+        "hazard_score",
+        "exposure_score",
+        "tier",
+        "glacier_contact",
+        "volume_mcm",
+        "buildings_exposed",
+        "nearest_settlement",
+        "first_arrival_min"
+      ],
+      "title": "LakeSummary",
+      "type": "object"
+    },
+    "Manifest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "default": 1,
+          "type": "integer"
+        },
+        "generated_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "pipeline_version": {
+          "type": "string"
+        },
+        "config_hash": {
+          "type": "string"
+        },
+        "region": {
+          "$ref": "#/$defs/RegionInfo"
+        },
+        "stats": {
+          "$ref": "#/$defs/HeadlineStats"
+        },
+        "tiers": {
+          "items": {
+            "$ref": "#/$defs/TierCount"
+          },
+          "type": "array"
+        },
+        "has_replay": {
+          "type": "boolean"
+        },
+        "has_changes": {
+          "type": "boolean"
+        },
+        "attributions": {
+          "items": {
+            "$ref": "#/$defs/Attribution"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "generated_at",
+        "pipeline_version",
+        "config_hash",
+        "region",
+        "stats",
+        "tiers",
+        "has_replay",
+        "has_changes",
+        "attributions"
+      ],
+      "title": "Manifest",
+      "type": "object"
+    },
+    "MetricRow": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "default": "",
+          "type": "string"
+        },
+        "detail": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "title": "MetricRow",
+      "type": "object"
+    },
+    "RegionInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "mapping_bbox": {
+          "$ref": "#/$defs/BBox"
+        },
+        "flood_bbox": {
+          "$ref": "#/$defs/BBox"
+        },
+        "first_year": {
+          "type": "integer"
+        },
+        "last_year": {
+          "type": "integer"
+        },
+        "season": {
+          "description": "Seasonal window used every year, e.g. '1 Sep - 15 Nov'",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "title",
+        "mapping_bbox",
+        "flood_bbox",
+        "first_year",
+        "last_year",
+        "season"
+      ],
+      "title": "RegionInfo",
+      "type": "object"
+    },
+    "Replay": {
+      "additionalProperties": false,
+      "properties": {
+        "lake_id": {
+          "type": "string"
+        },
+        "lake_name": {
+          "type": "string"
+        },
+        "event_date": {
+          "format": "date",
+          "type": "string"
+        },
+        "cutoff_date": {
+          "format": "date",
+          "type": "string"
+        },
+        "pre_event_rank": {
+          "type": "integer"
+        },
+        "lakes_ranked": {
+          "type": "integer"
+        },
+        "pre_event_tier": {
+          "enum": [
+            "very_high",
+            "high",
+            "moderate",
+            "low",
+            "insufficient_data"
+          ],
+          "type": "string"
+        },
+        "top": {
+          "items": {
+            "$ref": "#/$defs/ReplayRankEntry"
+          },
+          "type": "array"
+        },
+        "area_before_km2": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "area_after_km2": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "released_mcm_estimate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "comparisons": {
+          "items": {
+            "$ref": "#/$defs/ReplayComparison"
+          },
+          "type": "array"
+        },
+        "simulated_geometry_url": {
+          "type": "string"
+        },
+        "observed_scar_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "frames": {
+          "items": {
+            "$ref": "#/$defs/Frame"
+          },
+          "type": "array"
+        },
+        "frame_aspect": {
+          "type": "number"
+        },
+        "findings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "lake_id",
+        "lake_name",
+        "event_date",
+        "cutoff_date",
+        "pre_event_rank",
+        "lakes_ranked",
+        "pre_event_tier",
+        "top",
+        "area_before_km2",
+        "area_after_km2",
+        "released_mcm_estimate",
+        "comparisons",
+        "simulated_geometry_url",
+        "observed_scar_url",
+        "frames",
+        "frame_aspect",
+        "findings"
+      ],
+      "title": "Replay",
+      "type": "object"
+    },
+    "ReplayComparison": {
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "type": "string"
+        },
+        "simulated": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observed": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "metric",
+        "simulated",
+        "observed",
+        "unit",
+        "note"
+      ],
+      "title": "ReplayComparison",
+      "type": "object"
+    },
+    "ReplayRankEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "lake_id": {
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "risk_score": {
+          "type": "number"
+        },
+        "tier": {
+          "enum": [
+            "very_high",
+            "high",
+            "moderate",
+            "low",
+            "insufficient_data"
+          ],
+          "type": "string"
+        },
+        "area_km2": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "lake_id",
+        "rank",
+        "risk_score",
+        "tier",
+        "area_km2"
+      ],
+      "title": "ReplayRankEntry",
+      "type": "object"
+    },
+    "SeriesPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "year": {
+          "type": "integer"
+        },
+        "area_km2": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "None when the lake was not observed well enough that year"
+        },
+        "area_err_km2": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observed_share": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "looks": {
+          "description": "Mean clear looks over the lake that year",
+          "type": "number"
+        },
+        "sensors": {
+          "items": {
+            "enum": [
+              "landsat",
+              "sentinel2"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "quality": {
+          "enum": [
+            "good",
+            "partial",
+            "missing"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "year",
+        "area_km2",
+        "area_err_km2",
+        "observed_share",
+        "looks",
+        "sensors",
+        "quality"
+      ],
+      "title": "SeriesPoint",
+      "type": "object"
+    },
+    "TierCount": {
+      "additionalProperties": false,
+      "properties": {
+        "tier": {
+          "enum": [
+            "very_high",
+            "high",
+            "moderate",
+            "low",
+            "insufficient_data"
+          ],
+          "type": "string"
+        },
+        "lakes": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "tier",
+        "lakes"
+      ],
+      "title": "TierCount",
+      "type": "object"
+    },
+    "Trend": {
+      "additionalProperties": false,
+      "properties": {
+        "slope_km2_per_year": {
+          "type": "number"
+        },
+        "slope_ci": {
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array",
+          "items": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "additionalItems": false
+        },
+        "p_value": {
+          "type": "number"
+        },
+        "significant": {
+          "type": "boolean"
+        },
+        "change_point_year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rate_before": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "km2/yr before the change point"
+        },
+        "rate_after": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "km2/yr after the change point"
+        },
+        "drainage_years": {
+          "description": "Years with a sudden loss of area (possible outburst or drainage)",
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "slope_km2_per_year",
+        "slope_ci",
+        "p_value",
+        "significant",
+        "change_point_year",
+        "rate_before",
+        "rate_after",
+        "drainage_years"
+      ],
+      "title": "Trend",
+      "type": "object"
+    },
+    "Validation": {
+      "additionalProperties": false,
+      "properties": {
+        "generated_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/$defs/ValidationSection"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "generated_at",
+        "sections"
+      ],
+      "title": "Validation",
+      "type": "object"
+    },
+    "ValidationSection": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/MetricRow"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "key",
+        "title",
+        "summary",
+        "rows"
+      ],
+      "title": "ValidationSection",
+      "type": "object"
+    }
+  },
+  "title": "MoraineData",
+  "type": "object",
+  "properties": {
+    "Manifest": {
+      "$ref": "#/$defs/Manifest"
+    },
+    "LakeSummary": {
+      "$ref": "#/$defs/LakeSummary"
+    },
+    "LakeDetail": {
+      "$ref": "#/$defs/LakeDetail"
+    },
+    "ChangesFeed": {
+      "$ref": "#/$defs/ChangesFeed"
+    },
+    "Replay": {
+      "$ref": "#/$defs/Replay"
+    },
+    "Validation": {
+      "$ref": "#/$defs/Validation"
+    }
+  },
+  "additionalProperties": false
+}

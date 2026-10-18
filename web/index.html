@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Moraine maps every Himalayan glacial lake from satellite images since 1988, tracks how fast each one grows, and ranks outburst-flood risk with simulated flood paths." />
+    <meta name="theme-color" content="#0a0f14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)" />
+    <title>Moraine · Glacial lake watch</title>
+    <meta property="og:title" content="Moraine · Glacial lake watch" />
+    <meta property="og:description" content="Every Himalayan glacial lake in the Teesta basin mapped each autumn since 1988, ranked by outburst risk, with simulated flood paths and a replay of the 2023 South Lhonak disaster." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <script>
+      // Resolve the theme before first paint so there is no flash of the wrong theme.
+      ;(function () {
+        var stored = null
+        try {
+          stored = localStorage.getItem('moraine-theme')
+        } catch (e) {}
+        var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,1118 @@
+{
+ "generated_at": "2026-10-12T18:58:14.998002+00:00",
+ "region": "sikkim",
+ "results": [
+  {
+   "method": "rules",
+   "years": [
+    2016,
+    2017
+   ],
+   "pixel": {
+    "precision": 0.7831545906356264,
+    "recall": 0.7315285379202502,
+    "f1": 0.7564617600242552,
+    "iou": 0.6083140314519079
+   },
+   "lakes": {
+    "reference_lakes": 341,
+    "detected": 192,
+    "detection_rate": 0.5630498533724341,
+    "detection_by_size": {
+     "0.5-1": {
+      "reference_lakes": 10,
+      "detected": 10,
+      "detection_rate": 1.0
+     },
+     "0.009-0.05": {
+      "reference_lakes": 221,
+      "detected": 99,
+      "detection_rate": 0.448
+     },
+     "0.05-0.1": {
+      "reference_lakes": 43,
+      "detected": 25,
+      "detection_rate": 0.5814
+     },
+     "0.1-0.5": {
+      "reference_lakes": 59,
+      "detected": 50,
+      "detection_rate": 0.8475
+     },
+     ">1": {
+      "reference_lakes": 8,
+      "detected": 8,
+      "detection_rate": 1.0
+     }
+    },
+    "our_lakes": 351,
+    "our_lakes_confirmed": 0.5612535612535613,
+    "area": {
+     "matched_lakes": 192,
+     "median_rel_error": -0.07625343301546292,
+     "median_abs_rel_error": 0.11365793116306827,
+     "by_size": {
+      "0.009-0.05": {
+       "count": 99,
+       "median": -0.1313,
+       "median_abs": 0.1485
+      },
+      "0.05-0.1": {
+       "count": 25,
+       "median": -0.0765,
+       "median_abs": 0.0768
+      },
+      "0.1-0.5": {
+       "count": 50,
+       "median": -0.0265,
+       "median_abs": 0.0454
+      },
+      "0.5-1": {
+       "count": 10,
+       "median": -0.0192,
+       "median_abs": 0.0322
+      },
+      ">1": {
+       "count": 8,
+       "median": -0.0711,
+       "median_abs": 0.0711
+      }
+     }
+    }
+   },
+   "reference": "Kumar & Vijay 2016-17"
+  },
+  {
+   "method": "rules",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "pixel": {
+    "precision": 0.568418279994732,
+    "recall": 0.7375616424979249,
+    "f1": 0.6420367005620903,
+    "iou": 0.47279385299134596
+   },
+   "lakes": {
+    "reference_lakes": 361,
+    "detected": 192,
+    "detection_rate": 0.5318559556786704,
+    "detection_by_size": {
+     "0.1-0.5": {
+      "reference_lakes": 62,
+      "detected": 55,
+      "detection_rate": 0.8871
+     },
+     "0.5-1": {
+      "reference_lakes": 8,
+      "detected": 8,
+      "detection_rate": 1.0
+     },
+     "0.05-0.1": {
+      "reference_lakes": 48,
+      "detected": 33,
+      "detection_rate": 0.6875
+     },
+     "0.009-0.05": {
+      "reference_lakes": 235,
+      "detected": 88,
+      "detection_rate": 0.3745
+     },
+     ">1": {
+      "reference_lakes": 8,
+      "detected": 8,
+      "detection_rate": 1.0
+     }
+    },
+    "our_lakes": 540,
+    "our_lakes_confirmed": 0.362962962962963,
+    "area": {
+     "matched_lakes": 192,
+     "median_rel_error": -0.15091071243826196,
+     "median_abs_rel_error": 0.1627407080018191,
+     "by_size": {
+      "0.009-0.05": {
+       "count": 88,
+       "median": -0.2231,
+       "median_abs": 0.2258
+      },
+      "0.05-0.1": {
+       "count": 33,
+       "median": -0.1755,
+       "median_abs": 0.1795
+      },
+      "0.1-0.5": {
+       "count": 55,
+       "median": -0.0523,
+       "median_abs": 0.0729
+      },
+      "0.5-1": {
+       "count": 8,
+       "median": -0.0504,
+       "median_abs": 0.0504
+      },
+      ">1": {
+       "count": 8,
+       "median": -0.0693,
+       "median_abs": 0.0693
+      }
+     }
+    }
+   },
+   "reference": "Kumar & Vijay 2022-24"
+  },
+  {
+   "method": "gbm",
+   "years": [
+    2016,
+    2017
+   ],
+   "pixel": {
+    "precision": 0.8105199853948754,
+    "recall": 0.9220338154808444,
+    "f1": 0.8626881708139496,
+    "iou": 0.7585326633165829
+   },
+   "lakes": {
+    "reference_lakes": 341,
+    "detected": 303,
+    "detection_rate": 0.8885630498533724,
+    "detection_by_size": {
+     "0.5-1": {
+      "reference_lakes": 10,
+      "detected": 10,
+      "detection_rate": 1.0
+     },
+     "0.009-0.05": {
+      "reference_lakes": 221,
+      "detected": 183,
+      "detection_rate": 0.8281
+     },
+     "0.05-0.1": {
+      "reference_lakes": 43,
+      "detected": 43,
+      "detection_rate": 1.0
+     },
+     "0.1-0.5": {
+      "reference_lakes": 59,
+      "detected": 59,
+      "detection_rate": 1.0
+     },
+     ">1": {
+      "reference_lakes": 8,
+      "detected": 8,
+      "detection_rate": 1.0
+     }
+    },
+    "our_lakes": 441,
+    "our_lakes_confirmed": 0.6825396825396826,
+    "area": {
+     "matched_lakes": 303,
+     "median_rel_error": 0.04457286876239664,
+     "median_abs_rel_error": 0.15489630890929668,
+     "by_size": {
+      "0.009-0.05": {
+       "count": 183,
+       "median": 0.0274,
+       "median_abs": 0.2103
+      },
+      "0.05-0.1": {
+       "count": 43,
+       "median": -0.0117,
+       "median_abs": 0.1549
+      },
+      "0.1-0.5": {
+       "count": 59,
+       "median": 0.0699,
+       "median_abs": 0.1161
+      },
+      "0.5-1": {
+       "count": 10,
+       "median": 0.0927,
+       "median_abs": 0.1016
+      },
+      ">1": {
+       "count": 8,
+       "median": 0.0103,
+       "median_abs": 0.0222
+      }
+     }
+    }
+   },
+   "reference": "Kumar & Vijay 2016-17"
+  },
+  {
+   "method": "gbm",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "pixel": {
+    "precision": 0.7352230788553321,
+    "recall": 0.9289097212050192,
+    "f1": 0.8207949091301301,
+    "iou": 0.6960578066404464
+   },
+   "lakes": {
+    "reference_lakes": 361,
+    "detected": 314,
+    "detection_rate": 0.8698060941828255,
+    "detection_by_size": {
+     "0.1-0.5": {
+      "reference_lakes": 62,
+      "detected": 62,
+      "detection_rate": 1.0
+     },
+     "0.5-1": {
+      "reference_lakes": 8,
+      "detected": 8,
+      "detection_rate": 1.0
+     },
+     "0.05-0.1": {
+      "reference_lakes": 48,
+      "detected": 48,
+      "detection_rate": 1.0
+     },
+     "0.009-0.05": {
+      "reference_lakes": 235,
+      "detected": 188,
+      "detection_rate": 0.8
+     },
+     ">1": {
+      "reference_lakes": 8,
+      "detected": 8,
+      "detection_rate": 1.0
+     }
+    },
+    "our_lakes": 506,
+    "our_lakes_confirmed": 0.616600790513834,
+    "area": {
+     "matched_lakes": 314,
+     "median_rel_error": 0.008335705990298977,
+     "median_abs_rel_error": 0.1340180316893184,
+     "by_size": {
+      "0.009-0.05": {
+       "count": 188,
+       "median": -0.0321,
+       "median_abs": 0.1876
+      },
+      "0.05-0.1": {
+       "count": 48,
+       "median": 0.0182,
+       "median_abs": 0.1259
+      },
+      "0.1-0.5": {
+       "count": 62,
+       "median": 0.0695,
+       "median_abs": 0.1011
+      },
+      "0.5-1": {
+       "count": 8,
+       "median": 0.0513,
+       "median_abs": 0.0513
+      },
+      ">1": {
+       "count": 8,
+       "median": 0.041,
+       "median_abs": 0.0427
+      }
+     }
+    }
+   },
+   "reference": "Kumar & Vijay 2022-24"
+  },
+  {
+   "method": "gbm",
+   "years": [
+    2008
+   ],
+   "pixel": {
+    "precision": 0.8018028774401528,
+    "recall": 0.834223602484472,
+    "f1": 0.8176920032875711,
+    "iou": 0.6916065911431514
+   },
+   "lakes": {
+    "reference_lakes": 245,
+    "detected": 222,
+    "detection_rate": 0.9061224489795918,
+    "detection_by_size": {
+     "0.009-0.05": {
+      "reference_lakes": 132,
+      "detected": 113,
+      "detection_rate": 0.8561
+     },
+     "0.5-1": {
+      "reference_lakes": 11,
+      "detected": 11,
+      "detection_rate": 1.0
+     },
+     "0.1-0.5": {
+      "reference_lakes": 47,
+      "detected": 45,
+      "detection_rate": 0.9574
+     },
+     ">1": {
+      "reference_lakes": 4,
+      "detected": 4,
+      "detection_rate": 1.0
+     },
+     "0.05-0.1": {
+      "reference_lakes": 51,
+      "detected": 49,
+      "detection_rate": 0.9608
+     }
+    },
+    "our_lakes": 320,
+    "our_lakes_confirmed": 0.71875,
+    "area": {
+     "matched_lakes": 222,
+     "median_rel_error": 0.06932821805508056,
+     "median_abs_rel_error": 0.1893085719743292,
+     "by_size": {
+      "0.009-0.05": {
+       "count": 113,
+       "median": 0.1363,
+       "median_abs": 0.2256
+      },
+      "0.05-0.1": {
+       "count": 49,
+       "median": -0.027,
+       "median_abs": 0.2356
+      },
+      "0.1-0.5": {
+       "count": 45,
+       "median": 0.0451,
+       "median_abs": 0.1752
+      },
+      "0.5-1": {
+       "count": 11,
+       "median": 0.0811,
+       "median_abs": 0.0992
+      },
+      ">1": {
+       "count": 4,
+       "median": 0.0199,
+       "median_abs": 0.0361
+      }
+     }
+    }
+   },
+   "reference": "Hi-MAG 2008"
+  },
+  {
+   "method": "gbm",
+   "years": [
+    2009
+   ],
+   "pixel": {
+    "precision": 0.7378458162438936,
+    "recall": 0.8951004626988655,
+    "f1": 0.8089012358054215,
+    "iou": 0.6791218831902667
+   },
+   "lakes": {
+    "reference_lakes": 174,
+    "detected": 169,
+    "detection_rate": 0.9712643678160919,
+    "detection_by_size": {
+     "0.05-0.1": {
+      "reference_lakes": 48,
+      "detected": 47,
+      "detection_rate": 0.9792
+     },
+     "0.009-0.05": {
+      "reference_lakes": 63,
+      "detected": 59,
+      "detection_rate": 0.9365
+     },
+     ">1": {
+      "reference_lakes": 5,
+      "detected": 5,
+      "detection_rate": 1.0
+     },
+     "0.5-1": {
+      "reference_lakes": 10,
+      "detected": 10,
+      "detection_rate": 1.0
+     },
+     "0.1-0.5": {
+      "reference_lakes": 48,
+      "detected": 48,
+      "detection_rate": 1.0
+     }
+    },
+    "our_lakes": 375,
+    "our_lakes_confirmed": 0.4533333333333333,
+    "area": {
+     "matched_lakes": 169,
+     "median_rel_error": 0.08102755542108261,
+     "median_abs_rel_error": 0.17686412258997491,
+     "by_size": {
+      "0.009-0.05": {
+       "count": 59,
+       "median": 0.2197,
+       "median_abs": 0.293
+      },
+      "0.05-0.1": {
+       "count": 47,
+       "median": 0.081,
+       "median_abs": 0.1297
+      },
+      "0.1-0.5": {
+       "count": 48,
+       "median": 0.027,
+       "median_abs": 0.1413
+      },
+      "0.5-1": {
+       "count": 10,
+       "median": 0.0618,
+       "median_abs": 0.0629
+      },
+      ">1": {
+       "count": 5,
+       "median": 0.0203,
+       "median_abs": 0.0738
+      }
+     }
+    }
+   },
+   "reference": "Hi-MAG 2009"
+  },
+  {
+   "method": "gbm",
+   "years": [
+    2010
+   ],
+   "pixel": {
+    "precision": 0.803831417624521,
+    "recall": 0.8188204683434519,
+    "f1": 0.8112567132116003,
+    "iou": 0.6824490386005494
+   },
+   "lakes": {
+    "reference_lakes": 237,
+    "detected": 211,
+    "detection_rate": 0.890295358649789,
+    "detection_by_size": {
+     "0.05-0.1": {
+      "reference_lakes": 50,
+      "detected": 46,
+      "detection_rate": 0.92
+     },
+     ">1": {
+      "reference_lakes": 6,
+      "detected": 6,
+      "detection_rate": 1.0
+     },
+     "0.5-1": {
+      "reference_lakes": 10,
+      "detected": 10,
+      "detection_rate": 1.0
+     },
+     "0.009-0.05": {
+      "reference_lakes": 124,
+      "detected": 103,
+      "detection_rate": 0.8306
+     },
+     "0.1-0.5": {
+      "reference_lakes": 47,
+      "detected": 46,
+      "detection_rate": 0.9787
+     }
+    },
+    "our_lakes": 326,
+    "our_lakes_confirmed": 0.6625766871165644,
+    "area": {
+     "matched_lakes": 211,
+     "median_rel_error": 0.06126828270503962,
+     "median_abs_rel_error": 0.20528232284955789,
+     "by_size": {
+      "0.009-0.05": {
+       "count": 103,
+       "median": 0.1008,
+       "median_abs": 0.2426
+      },
+      "0.05-0.1": {
+       "count": 46,
+       "median": 0.0815,
+       "median_abs": 0.2133
+      },
+      "0.1-0.5": {
+       "count": 46,
+       "median": 0.0338,
+       "median_abs": 0.1758
+      },
+      "0.5-1": {
+       "count": 10,
+       "median": 0.0637,
+       "median_abs": 0.1189
+      },
+      ">1": {
+       "count": 6,
+       "median": -0.0088,
+       "median_abs": 0.0449
+      }
+     }
+    }
+   },
+   "reference": "Hi-MAG 2010"
+  },
+  {
+   "method": "gbm",
+   "years": [
+    2011
+   ],
+   "pixel": {
+    "precision": 0.8840844836188259,
+    "recall": 0.7245468175003408,
+    "f1": 0.7964044943820225,
+    "iou": 0.6616878267363704
+   },
+   "lakes": {
+    "reference_lakes": 299,
+    "detected": 194,
+    "detection_rate": 0.6488294314381271,
+    "detection_by_size": {
+     "0.009-0.05": {
+      "reference_lakes": 183,
+      "detected": 96,
+      "detection_rate": 0.5246
+     },
+     "0.1-0.5": {
+      "reference_lakes": 50,
+      "detected": 45,
+      "detection_rate": 0.9
+     },
+     "0.05-0.1": {
+      "reference_lakes": 49,
+      "detected": 37,
+      "detection_rate": 0.7551
+     },
+     "0.5-1": {
+      "reference_lakes": 11,
+      "detected": 10,
+      "detection_rate": 0.9091
+     },
+     ">1": {
+      "reference_lakes": 6,
+      "detected": 6,
+      "detection_rate": 1.0
+     }
+    },
+    "our_lakes": 228,
+    "our_lakes_confirmed": 0.868421052631579,
+    "area": {
+     "matched_lakes": 194,
+     "median_rel_error": -0.0457225376373461,
+     "median_abs_rel_error": 0.16792138905302256,
+     "by_size": {
+      "0.009-0.05": {
+       "count": 96,
+       "median": -0.0879,
+       "median_abs": 0.2258
+      },
+      "0.05-0.1": {
+       "count": 37,
+       "median": -0.0387,
+       "median_abs": 0.1742
+      },
+      "0.1-0.5": {
+       "count": 45,
+       "median": -0.0379,
+       "median_abs": 0.1481
+      },
+      "0.5-1": {
+       "count": 10,
+       "median": 0.0154,
+       "median_abs": 0.0438
+      },
+      ">1": {
+       "count": 6,
+       "median": -0.0328,
+       "median_abs": 0.0393
+      }
+     }
+    }
+   },
+   "reference": "Hi-MAG 2011"
+  },
+  {
+   "method": "gbm",
+   "years": [
+    2012
+   ],
+   "pixel": {
+    "precision": 0.8543314425714362,
+    "recall": 0.8465984060801183,
+    "f1": 0.8504473457485586,
+    "iou": 0.7398072133567014
+   },
+   "lakes": {
+    "reference_lakes": 323,
+    "detected": 285,
+    "detection_rate": 0.8823529411764706,
+    "detection_by_size": {
+     "0.009-0.05": {
+      "reference_lakes": 205,
+      "detected": 171,
+      "detection_rate": 0.8341
+     },
+     ">1": {
+      "reference_lakes": 6,
+      "detected": 6,
+      "detection_rate": 1.0
+     },
+     "0.05-0.1": {
+      "reference_lakes": 45,
+      "detected": 42,
+      "detection_rate": 0.9333
+     },
+     "0.1-0.5": {
+      "reference_lakes": 56,
+      "detected": 55,
+      "detection_rate": 0.9821
+     },
+     "0.5-1": {
+      "reference_lakes": 11,
+      "detected": 11,
+      "detection_rate": 1.0
+     }
+    },
+    "our_lakes": 354,
+    "our_lakes_confirmed": 0.8248587570621468,
+    "area": {
+     "matched_lakes": 285,
+     "median_rel_error": 0.06149894434991289,
+     "median_abs_rel_error": 0.14784913837093733,
+     "by_size": {
+      "0.009-0.05": {
+       "count": 171,
+       "median": 0.0969,
+       "median_abs": 0.1857
+      },
+      "0.05-0.1": {
+       "count": 42,
+       "median": 0.0865,
+       "median_abs": 0.1673
+      },
+      "0.1-0.5": {
+       "count": 55,
+       "median": 0.0186,
+       "median_abs": 0.1213
+      },
+      "0.5-1": {
+       "count": 11,
+       "median": 0.0054,
+       "median_abs": 0.0504
+      },
+      ">1": {
+       "count": 6,
+       "median": -0.0163,
+       "median_abs": 0.0375
+      }
+     }
+    }
+   },
+   "reference": "Hi-MAG 2012"
+  },
+  {
+   "method": "gbm",
+   "years": [
+    2013
+   ],
+   "pixel": {
+    "precision": 0.8519501682085786,
+    "recall": 0.8649535702849824,
+    "f1": 0.8584026269795032,
+    "iou": 0.7519311512677167
+   },
+   "lakes": {
+    "reference_lakes": 309,
+    "detected": 281,
+    "detection_rate": 0.9093851132686084,
+    "detection_by_size": {
+     "0.05-0.1": {
+      "reference_lakes": 45,
+      "detected": 43,
+      "detection_rate": 0.9556
+     },
+     "0.009-0.05": {
+      "reference_lakes": 193,
+      "detected": 167,
+      "detection_rate": 0.8653
+     },
+     "0.1-0.5": {
+      "reference_lakes": 54,
+      "detected": 54,
+      "detection_rate": 1.0
+     },
+     "0.5-1": {
+      "reference_lakes": 11,
+      "detected": 11,
+      "detection_rate": 1.0
+     },
+     ">1": {
+      "reference_lakes": 6,
+      "detected": 6,
+      "detection_rate": 1.0
+     }
+    },
+    "our_lakes": 359,
+    "our_lakes_confirmed": 0.7910863509749304,
+    "area": {
+     "matched_lakes": 281,
+     "median_rel_error": 0.04072318320185835,
+     "median_abs_rel_error": 0.13535988542546373,
+     "by_size": {
+      "0.009-0.05": {
+       "count": 167,
+       "median": 0.0683,
+       "median_abs": 0.1882
+      },
+      "0.05-0.1": {
+       "count": 43,
+       "median": 0.0715,
+       "median_abs": 0.0995
+      },
+      "0.1-0.5": {
+       "count": 54,
+       "median": 0.0274,
+       "median_abs": 0.1013
+      },
+      "0.5-1": {
+       "count": 11,
+       "median": 0.0141,
+       "median_abs": 0.0502
+      },
+      ">1": {
+       "count": 6,
+       "median": 0.002,
+       "median_abs": 0.0446
+      }
+     }
+    }
+   },
+   "reference": "Hi-MAG 2013"
+  },
+  {
+   "method": "gbm",
+   "years": [
+    2014
+   ],
+   "pixel": {
+    "precision": 0.7542466721639769,
+    "recall": 0.9160991243633034,
+    "f1": 0.8273313434378675,
+    "iou": 0.7055116027943672
+   },
+   "lakes": {
+    "reference_lakes": 321,
+    "detected": 298,
+    "detection_rate": 0.9283489096573209,
+    "detection_by_size": {
+     ">1": {
+      "reference_lakes": 6,
+      "detected": 6,
+      "detection_rate": 1.0
+     },
+     "0.009-0.05": {
+      "reference_lakes": 208,
+      "detected": 186,
+      "detection_rate": 0.8942
+     },
+     "0.1-0.5": {
+      "reference_lakes": 49,
+      "detected": 48,
+      "detection_rate": 0.9796
+     },
+     "0.5-1": {
+      "reference_lakes": 9,
+      "detected": 9,
+      "detection_rate": 1.0
+     },
+     "0.05-0.1": {
+      "reference_lakes": 49,
+      "detected": 49,
+      "detection_rate": 1.0
+     }
+    },
+    "our_lakes": 430,
+    "our_lakes_confirmed": 0.6744186046511628,
+    "area": {
+     "matched_lakes": 298,
+     "median_rel_error": 0.202790757486282,
+     "median_abs_rel_error": 0.24443846933082675,
+     "by_size": {
+      "0.009-0.05": {
+       "count": 186,
+       "median": 0.2882,
+       "median_abs": 0.3302
+      },
+      "0.05-0.1": {
+       "count": 49,
+       "median": 0.1756,
+       "median_abs": 0.2042
+      },
+      "0.1-0.5": {
+       "count": 48,
+       "median": 0.1351,
+       "median_abs": 0.1692
+      },
+      "0.5-1": {
+       "count": 9,
+       "median": 0.1339,
+       "median_abs": 0.1339
+      },
+      ">1": {
+       "count": 6,
+       "median": 0.103,
+       "median_abs": 0.103
+      }
+     }
+    }
+   },
+   "reference": "Hi-MAG 2014"
+  },
+  {
+   "method": "gbm",
+   "years": [
+    2015
+   ],
+   "pixel": {
+    "precision": 0.8575101242207762,
+    "recall": 0.9023677847207259,
+    "f1": 0.8793672643281267,
+    "iou": 0.7847060293137909
+   },
+   "lakes": {
+    "reference_lakes": 375,
+    "detected": 338,
+    "detection_rate": 0.9013333333333333,
+    "detection_by_size": {
+     "0.009-0.05": {
+      "reference_lakes": 241,
+      "detected": 207,
+      "detection_rate": 0.8589
+     },
+     "0.1-0.5": {
+      "reference_lakes": 63,
+      "detected": 63,
+      "detection_rate": 1.0
+     },
+     ">1": {
+      "reference_lakes": 7,
+      "detected": 7,
+      "detection_rate": 1.0
+     },
+     "0.5-1": {
+      "reference_lakes": 10,
+      "detected": 10,
+      "detection_rate": 1.0
+     },
+     "0.05-0.1": {
+      "reference_lakes": 54,
+      "detected": 51,
+      "detection_rate": 0.9444
+     }
+    },
+    "our_lakes": 431,
+    "our_lakes_confirmed": 0.7842227378190255,
+    "area": {
+     "matched_lakes": 338,
+     "median_rel_error": 0.04201125798510859,
+     "median_abs_rel_error": 0.16871220102468298,
+     "by_size": {
+      "0.009-0.05": {
+       "count": 207,
+       "median": 0.0208,
+       "median_abs": 0.2267
+      },
+      "0.05-0.1": {
+       "count": 51,
+       "median": -0.0039,
+       "median_abs": 0.1452
+      },
+      "0.1-0.5": {
+       "count": 63,
+       "median": 0.0676,
+       "median_abs": 0.1197
+      },
+      "0.5-1": {
+       "count": 10,
+       "median": 0.0722,
+       "median_abs": 0.0786
+      },
+      ">1": {
+       "count": 7,
+       "median": 0.0441,
+       "median_abs": 0.0686
+      }
+     }
+    }
+   },
+   "reference": "Hi-MAG 2015"
+  },
+  {
+   "method": "gbm",
+   "years": [
+    2016
+   ],
+   "pixel": {
+    "precision": 0.7905669599217986,
+    "recall": 0.928312420108001,
+    "f1": 0.8539204511368409,
+    "iou": 0.7450795644891123
+   },
+   "lakes": {
+    "reference_lakes": 337,
+    "detected": 318,
+    "detection_rate": 0.9436201780415431,
+    "detection_by_size": {
+     "0.009-0.05": {
+      "reference_lakes": 221,
+      "detected": 203,
+      "detection_rate": 0.9186
+     },
+     ">1": {
+      "reference_lakes": 6,
+      "detected": 6,
+      "detection_rate": 1.0
+     },
+     "0.1-0.5": {
+      "reference_lakes": 55,
+      "detected": 55,
+      "detection_rate": 1.0
+     },
+     "0.05-0.1": {
+      "reference_lakes": 44,
+      "detected": 43,
+      "detection_rate": 0.9773
+     },
+     "0.5-1": {
+      "reference_lakes": 11,
+      "detected": 11,
+      "detection_rate": 1.0
+     }
+    },
+    "our_lakes": 439,
+    "our_lakes_confirmed": 0.7198177676537585,
+    "area": {
+     "matched_lakes": 318,
+     "median_rel_error": 0.2400752585321797,
+     "median_abs_rel_error": 0.25861988640342853,
+     "by_size": {
+      "0.009-0.05": {
+       "count": 203,
+       "median": 0.3337,
+       "median_abs": 0.3583
+      },
+      "0.05-0.1": {
+       "count": 43,
+       "median": 0.1845,
+       "median_abs": 0.1908
+      },
+      "0.1-0.5": {
+       "count": 55,
+       "median": 0.1635,
+       "median_abs": 0.1781
+      },
+      "0.5-1": {
+       "count": 11,
+       "median": 0.1081,
+       "median_abs": 0.1081
+      },
+      ">1": {
+       "count": 6,
+       "median": 0.0688,
+       "median_abs": 0.0688
+      }
+     }
+    }
+   },
+   "reference": "Hi-MAG 2016"
+  },
+  {
+   "method": "gbm",
+   "years": [
+    2017
+   ],
+   "pixel": {
+    "precision": 0.7682470981703718,
+    "recall": 0.9085856105064501,
+    "f1": 0.832543705879566,
+    "iou": 0.7131262301402106
+   },
+   "lakes": {
+    "reference_lakes": 337,
+    "detected": 312,
+    "detection_rate": 0.9258160237388724,
+    "detection_by_size": {
+     "0.009-0.05": {
+      "reference_lakes": 221,
+      "detected": 198,
+      "detection_rate": 0.8959
+     },
+     "0.1-0.5": {
+      "reference_lakes": 57,
+      "detected": 56,
+      "detection_rate": 0.9825
+     },
+     "0.05-0.1": {
+      "reference_lakes": 43,
+      "detected": 42,
+      "detection_rate": 0.9767
+     },
+     ">1": {
+      "reference_lakes": 6,
+      "detected": 6,
+      "detection_rate": 1.0
+     },
+     "0.5-1": {
+      "reference_lakes": 10,
+      "detected": 10,
+      "detection_rate": 1.0
+     }
+    },
+    "our_lakes": 427,
+    "our_lakes_confirmed": 0.7213114754098361,
+    "area": {
+     "matched_lakes": 312,
+     "median_rel_error": 0.1993547172797755,
+     "median_abs_rel_error": 0.2557831301340419,
+     "by_size": {
+      "0.009-0.05": {
+       "count": 198,
+       "median": 0.2893,
+       "median_abs": 0.3385
+      },
+      "0.05-0.1": {
+       "count": 42,
+       "median": 0.1138,
+       "median_abs": 0.223
+      },
+      "0.1-0.5": {
+       "count": 56,
+       "median": 0.1651,
+       "median_abs": 0.1866
+      },
+      "0.5-1": {
+       "count": 10,
+       "median": 0.116,
+       "median_abs": 0.116
+      },
+      ">1": {
+       "count": 6,
+       "median": 0.0733,
+       "median_abs": 0.0733
+      }
+     }
+    }
+   },
+   "reference": "Hi-MAG 2017"
+  }
+ ]
+}

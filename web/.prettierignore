@@ -1,0 +1,4 @@
+# Generated from the pipeline's JSON Schema; CI checks it matches the generator byte for byte.
+src/data/schema.gen.ts
+dist
+public/data

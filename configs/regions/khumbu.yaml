@@ -1,0 +1,28 @@
+# Khumbu and Rolwaling, Nepal: training region for the learned water classifier.
+# Labels come from the Glacial Lake Observatory (Rawlins et al. 2026), which covers Nepal.
+# Spatially disjoint from every evaluation region, so evaluation measures transfer.
+name: khumbu
+title: Khumbu & Rolwaling · Nepal (training)
+crs: EPSG:32645
+
+mapping_bbox: [86.35, 27.75, 87.15, 28.10]
+flood_bbox: [86.35, 27.40, 87.15, 28.10]
+
+first_year: 2017
+last_year: 2024
+
+season:
+  start: "09-01"
+  end: "11-15"
+
+scenes:
+  max_scene_cloud: 60
+  min_clear_in_footprint: 0.3
+  target_looks: 2
+  max_scenes_per_year: 4
+  min_valid_observations: 2
+
+mapping:
+  min_elevation_m: 3000
+  max_slope_deg: 20
+  min_lake_area_m2: 9000

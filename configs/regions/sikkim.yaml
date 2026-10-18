@@ -1,0 +1,54 @@
+# Sikkim: the Teesta basin upstream of the plains.
+# Lakes are mapped in the high-mountain box; floods are routed down to the Sevoke gorge.
+name: sikkim
+title: Sikkim · Teesta basin
+crs: EPSG:32645            # UTM zone 45N
+
+mapping_bbox: [88.00, 27.45, 88.95, 28.15]
+flood_bbox: [88.00, 26.85, 88.95, 28.15]
+
+first_year: 1988
+last_year: 2025
+
+season:
+  start: "09-01"
+  end: "11-15"
+
+scenes:
+  max_scene_cloud: 60
+  min_clear_in_footprint: 0.3
+  target_looks: 4
+  max_scenes_per_year: 10
+  # One clear look decides a pixel; before 2013 many years have no second clear look.
+  # Each lake-year keeps its look count, so the time series can weight thin years.
+  min_valid_observations: 1
+
+mapping:
+  min_elevation_m: 3000
+  max_slope_deg: 20
+  min_lake_area_m2: 9000      # ten Landsat pixels
+  water_vote_fraction: 0.5
+  ndwi_threshold: 0.10
+  mndwi_threshold: 0.20
+
+replay:
+  lake_name: South Lhonak
+  lake_lon: 88.1941           # centroid in the Kumar and Vijay 2022-24 inventory
+  lake_lat: 27.9123
+  event_date: 2023-10-04
+  cutoff_date: 2023-09-30
+  reference:                  # independent observations used only for comparison
+    area_before_km2: 1.70     # Planet imagery, 27 Sep 2023
+    area_after_km2: 1.50      # Planet imagery, 7 Oct 2023
+    area_source: Planet imagery as reported by Down To Earth (Oct 2023)
+    travel_time_min: 60
+    travel_time_source: reported after the event (about an hour from peak discharge to Chungthang)
+
+points:
+  - { name: Chungthang (Teesta-III dam), lon: 88.6467, lat: 27.6038, kind: dam }
+  - { name: Lachen, lon: 88.5560, lat: 27.7167, kind: town }
+  - { name: Mangan, lon: 88.5305, lat: 27.5097, kind: town }
+  - { name: Dikchu, lon: 88.5167, lat: 27.3970, kind: town }
+  - { name: Singtam, lon: 88.4977, lat: 27.2340, kind: town }
+  - { name: Rangpo, lon: 88.5300, lat: 27.1760, kind: town }
+  - { name: Teesta Bazaar, lon: 88.4310, lat: 27.0640, kind: town }

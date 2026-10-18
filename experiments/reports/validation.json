@@ -1,0 +1,292 @@
+{
+ "generated_at": "2026-10-12T21:46:27.699829Z",
+ "sections": [
+  {
+   "key": "kv-2016–17",
+   "title": "Lake mapping vs Kumar & Vijay 2016–17",
+   "summary": "Moraine's lake map for 2016–17 against the independent inventory of Kumar and Vijay (2025), which the model never saw. Training used Nepal only. The threshold baseline scores F1 0.76 on the same test.",
+   "rows": [
+    {
+     "label": "Pixel F1",
+     "value": 0.8626881708139496,
+     "unit": "",
+     "detail": "precision 0.81, recall 0.92"
+    },
+    {
+     "label": "Pixel IoU",
+     "value": 0.7585326633165829,
+     "unit": "",
+     "detail": ""
+    },
+    {
+     "label": "Reference lakes detected",
+     "value": 88.85630498533725,
+     "unit": "%",
+     "detail": "303 of 341"
+    },
+    {
+     "label": "  detected, 0.009-0.05 km²",
+     "value": 82.80999999999999,
+     "unit": "%",
+     "detail": "183 of 221"
+    },
+    {
+     "label": "  detected, 0.05-0.1 km²",
+     "value": 100.0,
+     "unit": "%",
+     "detail": "43 of 43"
+    },
+    {
+     "label": "  detected, 0.1-0.5 km²",
+     "value": 100.0,
+     "unit": "%",
+     "detail": "59 of 59"
+    },
+    {
+     "label": "  detected, 0.5-1 km²",
+     "value": 100.0,
+     "unit": "%",
+     "detail": "10 of 10"
+    },
+    {
+     "label": "  detected, >1 km²",
+     "value": 100.0,
+     "unit": "%",
+     "detail": "8 of 8"
+    },
+    {
+     "label": "Median area difference (ours − reference)",
+     "value": 4.457286876239664,
+     "unit": "%",
+     "detail": ""
+    },
+    {
+     "label": "Median absolute area difference",
+     "value": 15.489630890929668,
+     "unit": "%",
+     "detail": ""
+    },
+    {
+     "label": "Our lakes confirmed by the reference",
+     "value": 68.25396825396825,
+     "unit": "%",
+     "detail": "the rest are missed by the reference or are false detections"
+    }
+   ]
+  },
+  {
+   "key": "kv-2022–24",
+   "title": "Lake mapping vs Kumar & Vijay 2022–24",
+   "summary": "Moraine's lake map for 2022–24 against the independent inventory of Kumar and Vijay (2025), which the model never saw. Training used Nepal only. The threshold baseline scores F1 0.64 on the same test.",
+   "rows": [
+    {
+     "label": "Pixel F1",
+     "value": 0.8207949091301301,
+     "unit": "",
+     "detail": "precision 0.74, recall 0.93"
+    },
+    {
+     "label": "Pixel IoU",
+     "value": 0.6960578066404464,
+     "unit": "",
+     "detail": ""
+    },
+    {
+     "label": "Reference lakes detected",
+     "value": 86.98060941828255,
+     "unit": "%",
+     "detail": "314 of 361"
+    },
+    {
+     "label": "  detected, 0.009-0.05 km²",
+     "value": 80.0,
+     "unit": "%",
+     "detail": "188 of 235"
+    },
+    {
+     "label": "  detected, 0.05-0.1 km²",
+     "value": 100.0,
+     "unit": "%",
+     "detail": "48 of 48"
+    },
+    {
+     "label": "  detected, 0.1-0.5 km²",
+     "value": 100.0,
+     "unit": "%",
+     "detail": "62 of 62"
+    },
+    {
+     "label": "  detected, 0.5-1 km²",
+     "value": 100.0,
+     "unit": "%",
+     "detail": "8 of 8"
+    },
+    {
+     "label": "  detected, >1 km²",
+     "value": 100.0,
+     "unit": "%",
+     "detail": "8 of 8"
+    },
+    {
+     "label": "Median area difference (ours − reference)",
+     "value": 0.8335705990298977,
+     "unit": "%",
+     "detail": ""
+    },
+    {
+     "label": "Median absolute area difference",
+     "value": 13.401803168931838,
+     "unit": "%",
+     "detail": ""
+    },
+    {
+     "label": "Our lakes confirmed by the reference",
+     "value": 61.6600790513834,
+     "unit": "%",
+     "detail": "the rest are missed by the reference or are false detections"
+    }
+   ]
+  },
+  {
+   "key": "himag",
+   "title": "Year-by-year agreement with Hi-MAG (2008–2017)",
+   "summary": "Each Moraine year against the annual Landsat inventory of Chen et al. (2021): a test of the time series rather than a single snapshot.",
+   "rows": [
+    {
+     "label": "Years compared",
+     "value": 10.0,
+     "unit": "",
+     "detail": ""
+    },
+    {
+     "label": "Median pixel F1",
+     "value": 0.8299375246587168,
+     "unit": "",
+     "detail": "range 0.80–0.88"
+    },
+    {
+     "label": "Median detection rate",
+     "value": 90.77537811241001,
+     "unit": "%",
+     "detail": ""
+    },
+    {
+     "label": "Median area difference",
+     "value": 6.541358120249672,
+     "unit": "%",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "key": "classifier",
+   "title": "Water classifier, spatial cross-validation (training region)",
+   "summary": "Gradient-boosted trees on 2,025,030 pixels from 29 scenes in Khumbu, Nepal, with Glacial Lake Observatory labels; folds are 6 km blocks. Mixed shoreline pixels are excluded from training, so these numbers are an upper bound: the independent tests above are the honest measure.",
+   "rows": [
+    {
+     "label": "F1",
+     "value": 0.9953986080882162,
+     "unit": "",
+     "detail": ""
+    },
+    {
+     "label": "F1, Landsat",
+     "value": 0.9942912719891746,
+     "unit": "",
+     "detail": ""
+    },
+    {
+     "label": "F1, Sentinel-2",
+     "value": 0.9959967791489872,
+     "unit": "",
+     "detail": ""
+    },
+    {
+     "label": "Decision threshold",
+     "value": 0.2,
+     "unit": "",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "key": "replay",
+   "title": "South Lhonak replay (2023-10-04)",
+   "summary": "The pipeline rerun with data up to the cutoff, and its flood scenario compared with the scar mapped from Sentinel-2.",
+   "rows": [
+    {
+     "label": "Pre-event rank",
+     "value": 3.0,
+     "unit": "",
+     "detail": "of 570 lakes, data up to 2023-09-30"
+    },
+    {
+     "label": "Lake area before the outburst (simulated)",
+     "value": 1.701,
+     "unit": "km²",
+     "detail": ""
+    },
+    {
+     "label": "Lake area before the outburst (observed)",
+     "value": 1.7,
+     "unit": "km²",
+     "detail": ""
+    },
+    {
+     "label": "Lake area after the outburst (simulated)",
+     "value": 1.53,
+     "unit": "km²",
+     "detail": ""
+    },
+    {
+     "label": "Lake area after the outburst (observed)",
+     "value": 1.5,
+     "unit": "km²",
+     "detail": ""
+    },
+    {
+     "label": "Wave travel time to Chungthang (simulated)",
+     "value": 97.66666666666667,
+     "unit": "min",
+     "detail": ""
+    },
+    {
+     "label": "Wave travel time to Chungthang (observed)",
+     "value": 60.0,
+     "unit": "min",
+     "detail": ""
+    },
+    {
+     "label": "Scar inside the simulated inundation (simulated)",
+     "value": 68.37608676938969,
+     "unit": "%",
+     "detail": ""
+    },
+    {
+     "label": "Reach of the flood (simulated)",
+     "value": 188.75,
+     "unit": "km",
+     "detail": ""
+    },
+    {
+     "label": "Reach of the flood (observed)",
+     "value": 188.75,
+     "unit": "km",
+     "detail": ""
+    },
+    {
+     "label": "Water released (simulated) (simulated)",
+     "value": 43.9323783378463,
+     "unit": "million m³",
+     "detail": ""
+    },
+    {
+     "label": "Peak discharge at Chungthang (simulated) (simulated)",
+     "value": 5152.294928886594,
+     "unit": "m³/s",
+     "detail": ""
+    }
+   ]
+  }
+ ]
+}

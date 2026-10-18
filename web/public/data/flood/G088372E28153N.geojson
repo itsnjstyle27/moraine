@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"kind":"path"},"geometry":{"type":"LineString","coordinates":[[88.37029,28.1544],[88.3694,28.15643]]}},{"type":"Feature","properties":{"kind":"inundation"},"geometry":{"type":"Polygon","coordinates":[[[88.37086,28.15459],[88.36972,28.1542],[88.36854,28.15614],[88.36968,28.15653],[88.37086,28.15459]]]}}]}

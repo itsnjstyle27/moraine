@@ -1,0 +1,214 @@
+@import 'tailwindcss';
+@import 'maplibre-gl/dist/maplibre-gl.css';
+
+/* The theme is always explicit on <html data-theme> (set before first paint in index.html). */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/*
+ * Design tokens. Components use the semantic names (bg-surface, text-ink-2, border-line...),
+ * never raw colours, so light and dark are defined once, here.
+ */
+:root {
+  color-scheme: light;
+  --c-page: #f4f6f8;
+  --c-surface: #ffffff;
+  --c-surface-2: #f2f5f8;
+  --c-surface-3: #e8edf2;
+  --c-line: #dfe5ec;
+  --c-line-strong: #c7d0da;
+  --c-ink: #0d1520;
+  --c-ink-2: #46566a;
+  --c-muted: #6f7d8f;
+  --c-accent: #0b7f99;
+  --c-accent-soft: rgb(11 127 153 / 0.1);
+  --c-accent-ink: #ffffff;
+  --c-focus: #0b7f99;
+  --c-overlay: rgb(255 255 255 / 0.86);
+
+  /* Charts: reference palette slots 1-2 (validated against these surfaces). */
+  --c-series-1: #2a78d6;
+  --c-series-2: #eb6834;
+  --c-grid: #e6eaef;
+  --c-axis: #c3cad3;
+  --c-band: rgb(42 120 214 / 0.14);
+
+  /* Status scale for risk tiers (fixed in both themes; always shipped with icon + label). */
+  --c-critical: #d03b3b;
+  --c-serious: #ec835a;
+  --c-warning: #fab219;
+  --c-good: #0ca30c;
+  --c-unknown: #8b98a8;
+  --c-success-ink: #006300;
+  --c-danger-ink: #b42323;
+
+  --shadow-panel: 0 1px 2px rgb(13 21 32 / 0.06), 0 8px 24px rgb(13 21 32 / 0.08);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --c-page: #0a0f14;
+  --c-surface: #121a23;
+  --c-surface-2: #17212c;
+  --c-surface-3: #1e2a37;
+  --c-line: #223040;
+  --c-line-strong: #2f4154;
+  --c-ink: #e8eef4;
+  --c-ink-2: #a9b6c4;
+  --c-muted: #7f8ea1;
+  --c-accent: #56c7e0;
+  --c-accent-soft: rgb(86 199 224 / 0.12);
+  --c-accent-ink: #062029;
+  --c-focus: #8ae0f2;
+  --c-overlay: rgb(18 26 35 / 0.88);
+
+  --c-series-1: #3987e5;
+  --c-series-2: #d95926;
+  --c-grid: #1f2b38;
+  --c-axis: #34465a;
+  --c-band: rgb(57 135 229 / 0.2);
+
+  --c-success-ink: #3fc23f;
+  --c-danger-ink: #f07a7a;
+
+  --shadow-panel: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.35);
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', monospace;
+
+  --color-page: var(--c-page);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-surface-3: var(--c-surface-3);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-ink: var(--c-ink);
+  --color-ink-2: var(--c-ink-2);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-focus: var(--c-focus);
+  --color-overlay: var(--c-overlay);
+  --color-series-1: var(--c-series-1);
+  --color-series-2: var(--c-series-2);
+  --color-critical: var(--c-critical);
+  --color-serious: var(--c-serious);
+  --color-warning: var(--c-warning);
+  --color-good: var(--c-good);
+  --color-unknown: var(--c-unknown);
+  --color-success-ink: var(--c-success-ink);
+  --color-danger-ink: var(--c-danger-ink);
+
+  --shadow-panel: var(--shadow-panel);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-page text-ink font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-focus);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--c-accent-soft);
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-line-strong) transparent;
+}
+
+/* MapLibre controls restyled to match the app chrome. */
+.maplibregl-ctrl-group {
+  background: var(--c-overlay) !important;
+  border: 1px solid var(--c-line);
+  box-shadow: var(--shadow-panel) !important;
+  backdrop-filter: blur(8px);
+  border-radius: 10px !important;
+}
+.maplibregl-ctrl-group button + button {
+  border-top-color: var(--c-line) !important;
+}
+[data-theme='dark'] .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(0.9);
+}
+.maplibregl-ctrl-attrib {
+  background: var(--c-overlay) !important;
+  color: var(--c-ink-2);
+  font-size: 10px;
+}
+.maplibregl-ctrl-attrib a {
+  color: var(--c-ink-2) !important;
+}
+.maplibregl-ctrl-scale {
+  background: var(--c-overlay) !important;
+  color: var(--c-ink);
+  border-color: var(--c-ink-2) !important;
+  font-size: 10px;
+}
+
+/* Map hover card. */
+.moraine-popup-wrap .maplibregl-popup-content {
+  background: var(--c-surface);
+  color: var(--c-ink);
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+  box-shadow: var(--shadow-panel);
+  padding: 10px 12px;
+  font: 12px/1.45 var(--font-sans);
+}
+.moraine-popup-wrap .maplibregl-popup-tip {
+  display: none;
+}
+.moraine-popup-title {
+  font-weight: 600;
+  font-size: 13px;
+}
+.moraine-popup-tier {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--c-ink-2);
+  margin: 2px 0 6px;
+}
+.moraine-popup-tier span {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+.moraine-popup dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  margin: 0;
+}
+.moraine-popup dt {
+  color: var(--c-muted);
+}
+.moraine-popup dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
