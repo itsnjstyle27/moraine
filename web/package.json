@@ -12,7 +12,7 @@
     "format:check": "prettier --check src",
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run",
-    "gen:types": "json2ts -i ../web/public/data/schema.json -o src/data/schema.gen.ts --bannerComment \"/* Generated from the pipeline's pydantic models by `npm run gen:types`. Do not edit. */\""
+    "gen:types": "json2ts -i ../web/public/data/schema.json -o src/data/schema.gen.ts --bannerComment \"/* Generated from the pipeline's pydantic models by 'npm run gen:types'. Do not edit. */\""
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",

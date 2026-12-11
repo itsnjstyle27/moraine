@@ -1,4 +1,4 @@
-/* Generated from the pipeline's pydantic models by `npm run gen:types`. Do not edit. */
+/* Generated from the pipeline's pydantic models by 'npm run gen:types'. Do not edit. */
 
 export interface MoraineData {
   Manifest?: Manifest;
