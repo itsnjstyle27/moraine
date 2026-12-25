@@ -64,10 +64,6 @@ export function tierMeta(tier: RiskTier): TierMeta {
   return meta
 }
 
-export function tierColor(tier: RiskTier): string {
-  return `var(${tierMeta(tier).colorVar})`
-}
-
 /** Resolved hex colours for MapLibre, which cannot read CSS variables. */
 export const TIER_HEX: Record<RiskTier, string> = {
   very_high: '#d03b3b',

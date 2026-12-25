@@ -83,9 +83,10 @@ class RegionPaths:
     def thumbs(self) -> Path:
         return self._dir("thumbs")
 
-    @cached_property
-    def manifests(self) -> Path:
-        return self._dir("manifests")
+
+def variant(method: str, tag: str = "") -> str:
+    """Output directory name of a classifier method, plus a variant such as the replay cutoff."""
+    return f"{method}@{tag}" if tag else method
 
 
 def references_dir() -> Path:

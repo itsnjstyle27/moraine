@@ -18,6 +18,8 @@ describe('format', () => {
     expect(fmtDuration(0.4)).toBe('<1 min')
     expect(fmtDuration(45)).toBe('45 min')
     expect(fmtDuration(125)).toBe('2 h 05 min')
+    expect(fmtDuration(59.7)).toBe('1 h 00 min')
+    expect(fmtDuration(119.7)).toBe('2 h 00 min')
   })
 
   it('abbreviates large discharges', () => {

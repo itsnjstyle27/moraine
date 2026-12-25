@@ -33,6 +33,7 @@ from moraine.config import RegionConfig
 from moraine.grid import Grid
 from moraine.imagery.io import read_raster, write_raster
 from moraine.log import get_logger
+from moraine.paths import variant
 from moraine.pipeline import water as water_stage
 from moraine.pipeline.water import mapping_terrain
 from moraine.terrain import cached_ice
@@ -138,7 +139,7 @@ def run(region: RegionConfig, years: list[int], *, method: str = "rules", tag: s
         ndimage.binary_dilation(persistent, structure=EIGHT), structure=EIGHT
     )
     footprint_labels[~persistent] = 0
-    out_dir = region.paths.lakes / (method + (f"@{tag}" if tag else ""))
+    out_dir = region.paths.lakes / variant(method, tag)
     out_dir.mkdir(parents=True, exist_ok=True)
     write_raster(out_dir / "footprints.tif", footprint_labels.astype(np.int32), grid, nodata=0)
 
@@ -222,15 +223,13 @@ def run(region: RegionConfig, years: list[int], *, method: str = "rules", tag: s
 
 
 def load_outlines(region: RegionConfig, method: str = "rules", tag: str = "") -> gpd.GeoDataFrame:
-    return gpd.read_file(region.paths.lakes / (method + (f"@{tag}" if tag else "")) / "outlines.gpkg")
+    return gpd.read_file(region.paths.lakes / variant(method, tag) / "outlines.gpkg")
 
 
 def load_observations(region: RegionConfig, method: str = "rules", tag: str = "") -> pd.DataFrame:
-    return pd.read_parquet(
-        region.paths.lakes / (method + (f"@{tag}" if tag else "")) / "observations.parquet"
-    )
+    return pd.read_parquet(region.paths.lakes / variant(method, tag) / "observations.parquet")
 
 
 def footprints(region: RegionConfig, method: str = "rules", tag: str = "") -> tuple[np.ndarray, Grid]:
-    data, grid = read_raster(region.paths.lakes / (method + (f"@{tag}" if tag else "")) / "footprints.tif")
+    data, grid = read_raster(region.paths.lakes / variant(method, tag) / "footprints.tif")
     return data, grid

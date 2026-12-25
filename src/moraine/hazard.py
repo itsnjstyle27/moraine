@@ -11,7 +11,7 @@ would be released (volume) and whether the hazard is increasing (growth).
 from __future__ import annotations
 
 import math
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 
 import numpy as np
 from scipy import ndimage
@@ -91,9 +91,6 @@ class LakeFactors:
     trigger_share: float
     outlet_gradient_m_km: float | None
     upstream_volume_mcm: float
-
-    def as_dict(self) -> dict[str, float | bool | None]:
-        return asdict(self)
 
 
 def _clip01(value: float) -> float:

@@ -15,12 +15,6 @@ export function fmtArea(km2: number | null | undefined): string {
   return `${km2.toFixed(digits)} km²`
 }
 
-/** Area in hectares, the unit most glacial-lake reports use for small lakes. */
-export function fmtHectares(km2: number | null | undefined): string {
-  if (km2 == null || !Number.isFinite(km2)) return DASH
-  return `${fmtNumber(km2 * 100, km2 * 100 < 10 ? 1 : 0)} ha`
-}
-
 export function fmtPercent(value: number | null | undefined, { signed = false, digits = 0 } = {}): string {
   if (value == null || !Number.isFinite(value)) return DASH
   const text = `${Math.abs(value).toFixed(digits)}%`
@@ -50,10 +44,9 @@ export function fmtDistance(km: number | null | undefined): string {
 export function fmtDuration(minutes: number | null | undefined): string {
   if (minutes == null || !Number.isFinite(minutes)) return DASH
   if (minutes < 1) return '<1 min'
-  if (minutes < 60) return `${Math.round(minutes)} min`
-  const h = Math.floor(minutes / 60)
-  const m = Math.round(minutes - h * 60)
-  return `${h} h ${String(m).padStart(2, '0')} min`
+  const total = Math.round(minutes)
+  if (total < 60) return `${total} min`
+  return `${Math.floor(total / 60)} h ${String(total % 60).padStart(2, '0')} min`
 }
 
 export function fmtDischarge(m3s: number | null | undefined): string {

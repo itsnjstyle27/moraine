@@ -5,6 +5,7 @@ from shapely.geometry import Polygon, box
 
 from moraine.export.contract import json_schema
 from moraine.export.frames import display_outline, frame_box, svg_path
+from moraine.export.web import eta_label
 from moraine.pipeline.assess import exposure_index, tier
 
 
@@ -76,3 +77,12 @@ def test_contract_schema_is_generator_friendly() -> None:
     flood = schema["$defs"]["FloodScenario"]["properties"]["volume_mcm"]
     assert "prefixItems" not in flood and len(flood["items"]) == 3
     assert "title" not in schema["$defs"]["LakeSummary"]["properties"]["id"]
+
+
+def test_eta_label_carries_rounded_minutes_into_hours() -> None:
+    assert [eta_label(m) for m in (45.2, 59.7, 119.7, 125)] == [
+        "45 min",
+        "1 h 00 min",
+        "2 h 00 min",
+        "2 h 05 min",
+    ]

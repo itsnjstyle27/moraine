@@ -34,7 +34,8 @@ from shapely.geometry import LineString, Point
 from moraine import exposure, hazard
 from moraine.config import RegionConfig
 from moraine.flood.scenario import FloodScenario, assess_exposure, simulate
-from moraine.log import get_logger
+from moraine.log import get_logger, setup_logging
+from moraine.paths import variant
 from moraine.pipeline import lakes as lakes_stage
 from moraine.pipeline import series as series_stage
 from moraine.pipeline.water import RESOLUTION, mapping_terrain
@@ -140,13 +141,9 @@ FLOOD_WORKERS = 4
 _WORKER: dict[str, Any] = {}
 
 
-def _init_worker(region_name: str) -> None:
+def _init_worker(region: RegionConfig) -> None:
     """Load what every flood scenario needs once per worker process."""
-    from moraine.config import load_region
-    from moraine.log import setup_logging
-
     setup_logging("WARNING")
-    region = load_region(region_name)
     grid = region.flood_grid(30.0)
     dem = cached_dem(region.paths, grid, name="dem_flood")
     to_proj = Transformer.from_crs("EPSG:4326", region.crs, always_xy=True)
@@ -170,9 +167,8 @@ def _simulate_worker(job: tuple[str, bytes]) -> tuple[str, FloodScenario | None,
 
 
 def run(region: RegionConfig, *, method: str = "rules", tag: str = "") -> pd.DataFrame:
-    suffix = method + (f"@{tag}" if tag else "")
-    out_dir = region.paths.hazard / suffix
-    flood_dir = region.paths.flood / suffix
+    out_dir = region.paths.hazard / variant(method, tag)
+    flood_dir = region.paths.flood / variant(method, tag)
     flood_dir.mkdir(parents=True, exist_ok=True)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -245,7 +241,7 @@ def run(region: RegionConfig, *, method: str = "rules", tag: str = "") -> pd.Dat
     # Flood scenarios in parallel: each worker loads the DEM and exposure data once.
     workers = max(1, min(FLOOD_WORKERS, (os.cpu_count() or 2) - 2))
     log.info("Simulating %d flood scenarios on %d workers", len(flood_jobs), workers)
-    with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker, initargs=(region.name,)) as pool:
+    with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker, initargs=(region,)) as pool:
         for n, (lake_id, sc, error) in enumerate(
             pool.map(_simulate_worker, flood_jobs, chunksize=4), start=1
         ):
@@ -309,9 +305,9 @@ def run(region: RegionConfig, *, method: str = "rules", tag: str = "") -> pd.Dat
             }
         )
     risk = pd.DataFrame(records).set_index("lake_id").join(table)
-    # Rank: risk first, hazard breaks ties (lakes with no exposure still ranked by hazard).
-    # Rank by tier first, then by risk score within the tier, so the list never shows a lower
-    # tier above a higher one. Lakes with too few good years come last: they are unjudged.
+    # Rank by tier first, then by risk score within the tier (hazard breaks ties), so the list
+    # never shows a lower tier above a higher one. Lakes with too few good years come last:
+    # they are unjudged.
     risk["tier_order"] = risk.tier.map(TIER_ORDER)
     risk = risk.sort_values(["tier_order", "risk", "hazard"], ascending=[True, False, False]).drop(
         columns="tier_order"
@@ -357,15 +353,15 @@ def _match_names(lakes: gpd.GeoDataFrame, names: gpd.GeoDataFrame, region: Regio
 
 
 def load(region: RegionConfig, method: str = "rules", tag: str = "") -> pd.DataFrame:
-    return pd.read_parquet(region.paths.hazard / (method + (f"@{tag}" if tag else "")) / "risk.parquet")
+    return pd.read_parquet(region.paths.hazard / variant(method, tag) / "risk.parquet")
 
 
 def flood_record(
     region: RegionConfig, lake_id: str, method: str = "rules", tag: str = ""
 ) -> dict[str, object] | None:
-    path = region.paths.flood / (method + (f"@{tag}" if tag else "")) / f"{lake_id}.json"
+    path = region.paths.flood / variant(method, tag) / f"{lake_id}.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
 def flood_geojson_path(region: RegionConfig, lake_id: str, method: str = "rules", tag: str = "") -> Path:
-    return region.paths.flood / (method + (f"@{tag}" if tag else "")) / f"{lake_id}.geojson"
+    return region.paths.flood / variant(method, tag) / f"{lake_id}.geojson"

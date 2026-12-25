@@ -241,14 +241,11 @@ def hazard_factors(r: pd.Series, risk: pd.DataFrame) -> list[S.HazardFactor]:
         score = float(r[f"score_{spec.key}"])
         column = risk[f"score_{spec.key}"]
         percentile = float((column < score).mean() * 100 + (column == score).mean() * 50)
-        value = _none(r[f"factor_{spec.key}"])
-        if spec.key == "glacier_contact" and value is not None and not np.isfinite(value):
-            value = None
         out.append(
             S.HazardFactor(
                 key=spec.key,
                 label=spec.label,
-                value=value,
+                value=_none(r[f"factor_{spec.key}"]),
                 unit=spec.unit,
                 score=score,
                 weight=spec.weight,
@@ -297,6 +294,12 @@ def flood_model(lake_id: str, record: dict[str, Any] | None) -> S.FloodScenario 
     )
 
 
+def eta_label(minutes: float) -> str:
+    """Travel time as "45 min" or "2 h 05 min", rounded once so it never reads "1 h 60 min"."""
+    total = round(minutes)
+    return f"{total} min" if total < 60 else f"{total // 60} h {total % 60:02d} min"
+
+
 def flood_geojson(
     region: RegionConfig, lake_id: str, record: dict[str, Any], method: str, tag: str = ""
 ) -> dict[str, Any]:
@@ -307,8 +310,6 @@ def flood_geojson(
     for feature in data["features"]:
         feature["geometry"] = _round_coords(feature["geometry"])
     for a in record["arrivals"]:
-        minutes = a["arrival_s"] / 60
-        eta = f"{minutes:.0f} min" if minutes < 60 else f"{int(minutes // 60)} h {int(minutes % 60):02d} min"
         data["features"].append(
             {
                 "type": "Feature",
@@ -317,8 +318,8 @@ def flood_geojson(
                     "kind": "arrival",
                     "name": a["name"],
                     "asset": a["kind"],
-                    "eta": eta,
-                    "arrival_min": round(minutes, 1),
+                    "eta": eta_label(a["arrival_s"] / 60),
+                    "arrival_min": round(a["arrival_s"] / 60, 1),
                 },
             }
         )
@@ -532,7 +533,8 @@ def run(
         t = trends.loc[lake_id]
         lake_outlines = outlines_by_lake.get(lake_id, outlines.iloc[0:0])
         group = series_by_lake[lake_id]
-        record = assess_stage.flood_record(region, lake_id, method)
+        # Trust the risk table, not the file: an earlier run may have left one behind.
+        record = assess_stage.flood_record(region, lake_id, method) if r.has_flood else None
         flood = flood_model(lake_id, record)
         if record is not None:
             _write_json(

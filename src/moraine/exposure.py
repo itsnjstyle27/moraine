@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import json
 import time
-from pathlib import Path
 
 import geopandas as gpd
 import httpx
@@ -177,7 +176,3 @@ out center tags;
     gdf.to_file(path, driver="GPKG")
     log.info("%d named water bodies", len(gdf))
     return gdf
-
-
-def cache_paths(region: RegionConfig) -> dict[str, Path]:
-    return {"buildings": region.paths.exposure / "buildings.gpkg", "osm": region.paths.exposure / "osm.gpkg"}

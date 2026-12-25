@@ -10,7 +10,7 @@ import geopandas as gpd
 import numpy as np
 import rasterio.features
 from scipy import ndimage
-from shapely.geometry import LineString, MultiPolygon, Point, Polygon
+from shapely.geometry import LineString, Point, Polygon
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import unary_union
 
@@ -46,7 +46,6 @@ class Station:
     peak_time_s: float | None = None
     depth_m: float = 0.0
     width_m: float = 0.0
-    velocity_ms: float = 0.0
 
 
 @dataclass
@@ -172,7 +171,7 @@ def simulate(
         st.front_s = routing.front_arrival(q, DT_S)
         st.peak_time_s = float(np.argmax(q) * DT_S)
         flow = hydraulics.normal_flow(sections[i], st.peak_m3s)
-        st.depth_m, st.width_m, st.velocity_ms = flow.depth, flow.top_width, flow.velocity
+        st.depth_m, st.width_m = flow.depth, flow.top_width
         # Water edges in map coordinates.
         dx, dy = (
             (stations[min(i + 1, len(stations) - 1)].x - stations[max(i - 1, 0)].x),
@@ -226,11 +225,10 @@ def assess_exposure(
     """Count buildings, roads, bridges and hydropower in the inundation (up to the reach) and
     list named places along the path with their simulated arrival times."""
     stations = scenario.stations
-    reach_line = LineString(
-        [(s.x, s.y) for s in stations if s.chainage_m <= scenario.reach_m]
-        or [(stations[0].x, stations[0].y)] * 2
-    )
-    zone = scenario.inundation.intersection(reach_line.buffer(SECTION_HALF_WIDTH_M + 50))
+    reach_line = [(s.x, s.y) for s in stations if s.chainage_m <= scenario.reach_m]
+    if len(reach_line) < 2:
+        return scenario
+    zone = scenario.inundation.intersection(LineString(reach_line).buffer(SECTION_HALF_WIDTH_M + 50))
     if zone.is_empty:
         return scenario
 
@@ -245,7 +243,7 @@ def assess_exposure(
     station_xy = np.array([(s.x, s.y) for s in stations])
 
     def nearest_station(geom: BaseGeometry) -> Station:
-        pt = geom.centroid if not isinstance(geom, Point) else geom
+        pt = geom.centroid
         d = np.hypot(station_xy[:, 0] - pt.x, station_xy[:, 1] - pt.y)
         return stations[int(np.argmin(d))]
 
@@ -259,14 +257,14 @@ def assess_exposure(
         if st.front_s is None or st.chainage_m > scenario.reach_m:
             return
         seen.add(name)
-        pt = geom.centroid if not isinstance(geom, Point) else geom
+        pt = geom.centroid
         arrivals.append(Arrival(name, kind, st.chainage_m, st.front_s, st.peak_m3s, st.depth_m, pt.x, pt.y))
 
     for _, row in hydro.iterrows():
-        add(row["name"], "hydropower" if row.kind == "hydropower" else "dam", row.geometry)
+        add(row["name"], row.kind, row.geometry)
     places = osm[osm.kind.isin(["town", "village"]) & osm.intersects(zone.buffer(SETTLEMENT_BUFFER_M))]
     for _, row in places.iterrows():
-        add(row["name"], "town" if row.kind == "town" else "village", row.geometry)
+        add(row["name"], row.kind, row.geometry)
     # Bridges carrying main roads only (footbridges are numerous and rarely named usefully).
     named_bridges = bridges[bridges["name"].notna() & bridges["highway"].isin(MAJOR_ROADS)]
     for _, row in named_bridges.iterrows():
@@ -276,12 +274,3 @@ def assess_exposure(
             add(name, kind, Point(x, y))
     scenario.arrivals = sorted(arrivals, key=lambda a: a.chainage_m)
     return scenario
-
-
-def as_multipolygon(geom: BaseGeometry) -> MultiPolygon:
-    if isinstance(geom, MultiPolygon):
-        return geom
-    if isinstance(geom, Polygon):
-        return MultiPolygon([geom])
-    polys = [g for g in getattr(geom, "geoms", []) if isinstance(g, Polygon)]
-    return MultiPolygon(polys)
