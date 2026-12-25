@@ -274,7 +274,7 @@ def run(region: RegionConfig, *, method: str = "gbm", out_dir: Path = WEB_DATA_D
     if lake_id is None or lake_id not in risk.index:
         raise RuntimeError(f"{cfg.lake_name} not found among the mapped lakes")
     r = risk.loc[lake_id]
-    rank = int(r["rank"])  # position by risk score among every mapped lake
+    rank = int(r["rank"])
 
     # 2. The lake before and after.
     series, _ = series_stage.load(region, method, TAG)
@@ -308,9 +308,8 @@ def run(region: RegionConfig, *, method: str = "gbm", out_dir: Path = WEB_DATA_D
     out_dir.mkdir(parents=True, exist_ok=True)
     replay_dir = out_dir / "replay"
     replay_dir.mkdir(exist_ok=True)
-    sim = blind
     gpd.GeoDataFrame(
-        {"kind": ["path", "inundation"]}, geometry=[sim.path_line, sim.inundation], crs=region.crs
+        {"kind": ["path", "inundation"]}, geometry=[blind.path_line, blind.inundation], crs=region.crs
     ).to_crs("EPSG:4326").to_file(replay_dir / "simulated.geojson", driver="GeoJSON")
     if scar.geometry is not None:
         gpd.GeoDataFrame({"kind": ["scar"]}, geometry=[scar.geometry.simplify(15)], crs=region.crs).to_crs(

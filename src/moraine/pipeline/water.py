@@ -20,12 +20,12 @@ from rasterio.errors import RasterioIOError
 
 from moraine.config import RegionConfig
 from moraine.grid import Grid
-from moraine.imagery.acquire import read_observation
+from moraine.imagery.acquire import Observation, read_observation
 from moraine.imagery.io import read_raster, write_raster
 from moraine.log import get_logger
 from moraine.mapping.classifiers import GBMClassifier, RulesClassifier, WaterClassifier
 from moraine.mapping.features import Terrain, scene_features
-from moraine.paths import PROJECT_ROOT
+from moraine.paths import PROJECT_ROOT, variant
 from moraine.pipeline.scenes import load_selection, sensors_for_year
 from moraine.terrain import cached_dem, high_terrain_windows, slope_aspect
 
@@ -53,13 +53,33 @@ def classifier_for(method: str, region: RegionConfig) -> WaterClassifier:
 
 
 def output_path(region: RegionConfig, method: str, sensor: str, year: int, tag: str = "") -> Path:
-    directory = region.paths.water / (method + (f"@{tag}" if tag else ""))
+    directory = region.paths.water / variant(method, tag)
     directory.mkdir(parents=True, exist_ok=True)
     return directory / f"{sensor}_{year}.tif"
 
 
 def rgb_path(region: RegionConfig, sensor: str, year: int, tag: str = "") -> Path:
     return region.paths.thumbs / f"rgb_{sensor}_{year}{'@' + tag if tag else ''}.tif"
+
+
+class _Composite:
+    """Running mean of the true-colour reflectance over a year's clear looks."""
+
+    def __init__(self, grid: Grid) -> None:
+        self.grid = grid
+        self.total = np.zeros((3, *grid.shape), dtype=np.float32)
+        self.looks = np.zeros(grid.shape, dtype=np.uint8)
+
+    def add(self, obs: Observation) -> None:
+        # Snow is part of the scene; only cloud, shadow and gaps are left out of the picture.
+        clear = ~obs.unusable | obs.snow
+        for i, band in enumerate(("red", "green", "blue")):
+            self.total[i] += np.where(clear, obs.bands[band], 0.0)
+        self.looks += clear
+
+    def write(self, path: Path) -> None:
+        mean = np.where(self.looks > 0, self.total / np.maximum(self.looks, 1), 0.0)
+        write_raster(path, np.clip(mean * 10000, 0, 65535).astype(np.uint16), self.grid, nodata=0)
 
 
 def run(
@@ -96,8 +116,7 @@ def run(
             water = np.zeros(grid.shape, dtype=np.uint8)
             valid = np.zeros(grid.shape, dtype=np.uint8)
             prob_sum = np.zeros(grid.shape, dtype=np.float32)
-            rgb_sum = np.zeros((3, *grid.shape), dtype=np.float32)
-            rgb_n = np.zeros(grid.shape, dtype=np.uint8)
+            composite = _Composite(grid)
             used = 0
             for acq in acquisitions:
                 try:
@@ -112,22 +131,12 @@ def run(
                 valid += ok
                 water += ok & (prob >= threshold)
                 prob_sum += np.where(ok, prob, 0.0)
-                # Snow is part of the scene; only cloud, shadow and gaps are left out of the picture.
-                clear = ~obs.unusable | obs.snow
-                for i, band in enumerate(("red", "green", "blue")):
-                    rgb_sum[i] += np.where(clear, obs.bands[band], 0.0)
-                rgb_n += clear
+                composite.add(obs)
                 del obs, feats, prob
             mean_prob = np.where(valid > 0, prob_sum / np.maximum(valid, 1), 0.0)
             stack = np.stack([water, valid, np.round(mean_prob * 200).astype(np.uint8)])
             write_raster(out, stack, grid)
-            rgb = np.where(rgb_n > 0, rgb_sum / np.maximum(rgb_n, 1), 0.0)
-            write_raster(
-                rgb_path(region, sensor, year, tag),
-                np.clip(rgb * 10000, 0, 65535).astype(np.uint16),
-                grid,
-                nodata=0,
-            )
+            composite.write(rgb_path(region, sensor, year, tag))
             log.info(
                 "%s %d: %d of %d acquisitions used, %.0f%% of high terrain seen twice, %.1f s",
                 sensor,
@@ -139,40 +148,23 @@ def run(
             )
 
 
-def composites(
-    region: RegionConfig,
-    years: list[int],
-    *,
-    tag: str = "",
-    cutoff: date | None = None,
-    since: date | None = None,
-) -> None:
+def composites(region: RegionConfig, years: list[int]) -> None:
     """Rebuild only the true-colour composites (no classification), from cached imagery."""
     grid = region.mapping_grid(RESOLUTION)
     for year in years:
         for sensor in sensors_for_year(year):
-            acquisitions = load_selection(region, sensor, year, cutoff, since)
+            acquisitions = load_selection(region, sensor, year)
             if not acquisitions:
                 continue
-            rgb_sum = np.zeros((3, *grid.shape), dtype=np.float32)
-            rgb_n = np.zeros(grid.shape, dtype=np.uint8)
+            composite = _Composite(grid)
             for acq in acquisitions:
                 try:
                     obs = read_observation(acq, grid, None)
                 except RasterioIOError as exc:
                     log.warning("Skipping %s: unreadable (%s)", acq.id, str(exc)[:100])
                     continue
-                clear = ~obs.unusable | obs.snow
-                for i, band in enumerate(("red", "green", "blue")):
-                    rgb_sum[i] += np.where(clear, obs.bands[band], 0.0)
-                rgb_n += clear
-            rgb = np.where(rgb_n > 0, rgb_sum / np.maximum(rgb_n, 1), 0.0)
-            write_raster(
-                rgb_path(region, sensor, year, tag),
-                np.clip(rgb * 10000, 0, 65535).astype(np.uint16),
-                grid,
-                nodata=0,
-            )
+                composite.add(obs)
+            composite.write(rgb_path(region, sensor, year))
             log.info("Composite %s %d from %d acquisitions", sensor, year, len(acquisitions))
 
 

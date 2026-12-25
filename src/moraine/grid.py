@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
-from pyproj import CRS, Transformer
+from pyproj import Transformer
 from rasterio.transform import Affine, from_origin
 from rasterio.windows import Window
 
@@ -138,9 +138,6 @@ class Grid:
     def to_lonlat(self, x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         lon, lat = Transformer.from_crs(self.crs, "EPSG:4326", always_xy=True).transform(x, y)
         return np.asarray(lon), np.asarray(lat)
-
-    def utm_crs(self) -> CRS:
-        return CRS.from_user_input(self.crs)
 
     # -- serialisation ------------------------------------------------------------------------
 

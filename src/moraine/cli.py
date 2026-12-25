@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from datetime import date
 from typing import Annotated
 
 import typer
@@ -216,10 +215,6 @@ def info(region: RegionOpt = "sikkim") -> None:
         typer.echo(
             f"  replay:   {cfg.replay.lake_name}, event {cfg.replay.event_date}, cutoff {cfg.replay.cutoff_date}"
         )
-
-
-def _parse_date(value: str | None) -> date | None:
-    return date.fromisoformat(value) if value else None
 
 
 if __name__ == "__main__":

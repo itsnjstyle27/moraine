@@ -172,10 +172,3 @@ SENTINEL2 = _Sentinel2(
 )
 
 SENSORS: dict[str, Sensor] = {"landsat": LANDSAT, "sentinel2": SENTINEL2}
-
-
-def sensor_for_collection(collection: str) -> Sensor:
-    for sensor in SENSORS.values():
-        if sensor.collection == collection:
-            return sensor
-    raise KeyError(collection)

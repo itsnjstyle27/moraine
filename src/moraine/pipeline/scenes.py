@@ -46,7 +46,6 @@ def run(
     years: list[int] | None = None,
     sensors: list[str] | None = None,
     *,
-    cutoff: date | None = None,
     force: bool = False,
 ) -> dict[tuple[str, int], list[Acquisition]]:
     client = pystac_client.Client.open(STAC_URL)
@@ -74,8 +73,6 @@ def run(
                 masks = acquire.screen_many(acqs, grid, interest)
                 save_acquisitions(path, acqs)
                 np.savez_compressed(masks_path, **masks)  # type: ignore[arg-type]  # numpy stubs type **kwds narrowly
-            if cutoff is not None:
-                acqs = [a for a in acqs if date.fromisoformat(a.date) <= cutoff]
             chosen = acquire.select(acqs, masks, region.scenes)
             selected[(sensor_name, year)] = chosen
             looks = np.sum([masks[a.id] for a in chosen], axis=0) if chosen else np.zeros(interest.shape)

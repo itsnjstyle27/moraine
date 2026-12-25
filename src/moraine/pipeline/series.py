@@ -17,6 +17,7 @@ from scipy import ndimage
 
 from moraine.config import RegionConfig
 from moraine.log import get_logger
+from moraine.paths import variant
 from moraine.pipeline import lakes as lakes_stage
 from moraine.pipeline.scenes import load_selection, sensors_for_year
 from moraine.pipeline.water import RESOLUTION, mapping_terrain
@@ -36,16 +37,11 @@ def quality(observed_share: float) -> str:
     return "missing"
 
 
-def run(
-    region: RegionConfig, *, method: str = "rules", tag: str = "", max_year: int | None = None
-) -> tuple[pd.DataFrame, pd.DataFrame]:
-    out_dir = region.paths.series / (method + (f"@{tag}" if tag else ""))
+def run(region: RegionConfig, *, method: str = "rules", tag: str = "") -> tuple[pd.DataFrame, pd.DataFrame]:
+    out_dir = region.paths.series / variant(method, tag)
     out_dir.mkdir(parents=True, exist_ok=True)
     obs = lakes_stage.load_observations(region, method, tag)
     outlines = lakes_stage.load_outlines(region, method, tag)
-    if max_year is not None:
-        obs = obs[obs.year <= max_year]
-        outlines = outlines[outlines.year <= max_year]
 
     perimeter = outlines.set_index(["lake_id", "year"]).perimeter_m
     sensors_by_year = {
@@ -67,7 +63,7 @@ def run(
 
     # Static attributes from the footprint: elevation and maximum extent.
     footprints, grid = lakes_stage.footprints(region, method, tag)
-    fp_table = pd.read_csv(region.paths.lakes / (method + (f"@{tag}" if tag else "")) / "footprints.csv")
+    fp_table = pd.read_csv(region.paths.lakes / variant(method, tag) / "footprints.csv")
     terrain = mapping_terrain(region, grid)
     index = fp_table.footprint.to_numpy()
     elevation = ndimage.median(np.nan_to_num(terrain.dem), footprints, index)
@@ -120,5 +116,5 @@ def run(
 
 
 def load(region: RegionConfig, method: str = "rules", tag: str = "") -> tuple[pd.DataFrame, pd.DataFrame]:
-    d = region.paths.series / (method + (f"@{tag}" if tag else ""))
+    d = region.paths.series / variant(method, tag)
     return pd.read_parquet(d / "series.parquet"), pd.read_parquet(d / "trends.parquet")
